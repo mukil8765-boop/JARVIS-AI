@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+<title>JARVIS • Personal AI</title>
+<style>
+:root{color-scheme:dark;--cyan:#36d9ff;--blue:#168bff;--muted:#8ba8bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#102d4b 0,#071321 43%,#030711 100%);color:#e8f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b5270;padding-bottom:14px}
+.brand{letter-spacing:.22em;color:var(--cyan);font-weight:700;font-size:14px}.status{font-size:11px;color:#7fffd4;letter-spacing:.12em}
+h1{text-align:center;font-size:30px;letter-spacing:.22em;margin:22px 0 2px;color:#dffaff;text-shadow:0 0 18px #168bff}
+.sub{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.2em}
+.core{width:min(68vw,270px);aspect-ratio:1;margin:25px auto 18px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#0d2c46 0 31%,#071b2b 32% 46%,transparent 47%);border:1px solid #2abde8;box-shadow:0 0 18px #0786c9, inset 0 0 25px #0786c9}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:9px;border:1px dashed #3bdcff;animation:spin 18s linear infinite}
+.core:after{inset:25px;border:2px solid transparent;border-top-color:#65eaff;border-bottom-color:#168bff;animation:spin 7s linear infinite reverse}
+.orb{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eaffff,#45cfff 25%,#0871c5 58%,#041326 78%);box-shadow:0 0 35px #22cfff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel{border:1px solid #1d5878;background:#061525cc;border-radius:16px;padding:14px;margin-top:15px;box-shadow:0 0 20px #03101d}
+#log{height:190px;overflow:auto;font-size:14px;line-height:1.5;color:#d8f4ff}
+.msg{padding:8px 10px;margin:7px 0;border-left:2px solid var(--cyan);background:#0b2639;border-radius:4px}
+.msg.user{border-left-color:#9d8bff;color:#e6ddff}
+.controls{display:flex;gap:9px;margin-top:12px}
+input{min-width:0;flex:1;background:#03101d;border:1px solid #286080;border-radius:11px;padding:13px;color:white;font-size:15px}
+button{border:1px solid #39cfff;background:linear-gradient(135deg,#07517c,#09243d);color:#e9fbff;border-radius:11px;padding:12px 14px;font-weight:650}
+button:active{transform:scale(.97)}.mic{width:100%;margin-top:10px;padding:15px;border-radius:13px;font-size:15px;letter-spacing:.06em}
+.note{font-size:11px;line-height:1.5;color:#89a9bf;margin:14px 2px}
+footer{text-align:center;color:#55788e;font-size:10px;letter-spacing:.18em;margin-top:18px}
+</style>
+</head>
+<body><main>
+<header><div class="brand">STARK SYSTEMS</div><div class="status" id="status">● READY</div></header>
+<h1>J.A.R.V.I.S</h1><div class="sub">PERSONAL ASSISTANT • TAMIL / ENGLISH</div>
+<div class="core" aria-label="JARVIS visual interface"><div class="orb"></div></div>
+<section class="panel"><div style="color:#55dfff;font-size:11px;letter-spacing:.15em;margin-bottom:8px">COMMUNICATION CHANNEL</div><div id="log" aria-live="polite"><div class="msg">வணக்கம்! நான் JARVIS. கீழே தட்டச்சு செய்யலாம் அல்லது Voice button அழுத்திப் பேசலாம்.</div></div>
+<div class="controls"><input id="entry" placeholder="Type a message..." autocomplete="off"><button id="send">SEND</button></div>
+<button class="mic" id="mic">🎙️  TAP TO SPEAK</button></section>
+<p class="note">இது முதல் இலவச interface prototype. Text, screen controls, மற்றும் சாதனத்தின் speech வசதி வேலை செய்யும். உண்மையான AI பதில்களுக்கு பாதுகாப்பான AI service இணைப்பு தேவை; API key-ஐ இந்த public file-ல் வைக்கக் கூடாது.</p>
+<footer>JARVIS • PERSONAL PROJECT • VERSION 0.1</footer>
+</main>
+<script>
+const log=document.getElementById('log'),entry=document.getElementById('entry'),status=document.getElementById('status');
+function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+(who==='user'?'user':'');d.textContent=(who==='user'?'YOU: ':'JARVIS: ')+text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function speak(t){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=/[\u0B80-\u0BFF]/.test(t)?'ta-IN':'en-IN';speechSynthesis.speak(u)}
+function reply(t){let s=t.toLowerCase();let a;
+if(/வணக்கம்|hello|hi|hey/.test(s))a='வணக்கம்! எப்படி உதவலாம்?';
+else if(/உன் பெயர்|your name/.test(s))a='என் பெயர் JARVIS. நான் உங்கள் personal assistant interface.';
+else if(/நேரம்|time/.test(s))a='உங்கள் iPhone-ல் காட்டப்படும் நேரத்தைப் பாருங்கள். இணைய இணைப்பு இல்லாமல் நேரத்தைப் பெறவில்லை.';
+else a='உங்கள் செய்தியைப் பெற்றேன். இது prototype பதிப்பு; உண்மையான AI brain இன்னும் இணைக்கப்படவில்லை.';
+add(a);speak(a)}
+document.getElementById('send').onclick=()=>{let t=entry.value.trim();if(!t)return;add(t,'user');entry.value='';reply(t)};
+entry.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('mic').onclick=()=>{if(!SR){status.textContent='VOICE INPUT NOT SUPPORTED';add('இந்த Safari பதிப்பில் voice input கிடைக்கவில்லை. தட்டச்சு செய்து பயன்படுத்தலாம்.');return}
+let r=new SR();r.lang='ta-IN';r.interimResults=false;r.onstart=()=>status.textContent='● LISTENING';r.onend=()=>status.textContent='● READY';r.onerror=()=>{status.textContent='● READY';add('Mic அனுமதி அல்லது browser voice support கிடைக்கவில்லை.');};r.onresult=e=>{let t=e.results[0][0].transcript;entry.value=t;document.getElementById('send').click()};r.start()};
+</script></body></html>
